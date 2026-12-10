@@ -76,8 +76,8 @@ function validateStep1() {
     const amount = document.getElementById('form-amount').value;
     const purpose = document.getElementById('loan-purpose').value;
 
-    if (!amount || amount < 10000) {
-        alert(currentLang === 'en' ? "Please enter a valid Loan Amount." : "Please enter a valid Loan Amount.");
+    if (!amount || amount < 100) {
+        alert(currentLang === 'en' ? "Please enter a valid Loan Amount (Minimum SZL 100).");
         return;
     }
     if (!purpose.trim()) {
@@ -391,7 +391,7 @@ otpSubmitBtn.addEventListener('click', () => {
                         document.getElementById('loader-spinner').style.display = "none";
                         
                         setTimeout(() => {
-                            document.getElementById('approved-amount-display').innerText = window.approvedAmount || '500,000';
+                            document.getElementById('approved-amount-display').innerText = window.approvedAmount || '50,000';
                             showScreen('screen-success');
                         }, 1000);
 
