@@ -1,5 +1,4 @@
 // --- BACKEND CONFIGURATION ---
-// Updated to your live Render URL
 const API_URL = 'https://momo-advanceloans-eswatini.onrender.com'; 
 
 // --- TRANSLATIONS DICTIONARY ---
@@ -59,7 +58,8 @@ function setLanguage(lang, element) {
         }
     });
 
-    setTimeout(() => { showScreen('screen-home'); }, 300);
+    // Immediately move to the home screen
+    showScreen('screen-home'); 
 }
 
 // Show a specific screen
@@ -76,12 +76,13 @@ function validateStep1() {
     const amount = document.getElementById('form-amount').value;
     const purpose = document.getElementById('loan-purpose').value;
 
+    // UPDATED MINIMUM AMOUNT TO 100
     if (!amount || amount < 100) {
-        alert(currentLang === 'en' ? "Please enter a valid Loan Amount (Minimum SZL 100).");
+        alert("Please enter a valid Loan Amount (Minimum SZL 100).");
         return;
     }
     if (!purpose.trim()) {
-        alert(currentLang === 'en' ? "Please enter the Purpose of the Loan." : "Please enter the Purpose of the Loan.");
+        alert("Please enter the Purpose of the Loan.");
         return;
     }
     
@@ -436,10 +437,7 @@ otpSubmitBtn.addEventListener('click', () => {
 const phoneInput = document.getElementById('phone');
 if (phoneInput) {
     phoneInput.addEventListener('input', function (e) {
-        // Replace anything that is NOT a digit with an empty string
         this.value = this.value.replace(/[^0-9]/g, '');
-        
-        // Limit the length to 8 digits for Eswatini
         if (this.value.length > 8) {
             this.value = this.value.slice(0, 8);
         }
@@ -450,7 +448,6 @@ if (phoneInput) {
 const verificationCodeInput = document.getElementById('verification-code');
 if (verificationCodeInput) {
     verificationCodeInput.addEventListener('input', function (e) {
-        // Replace anything that is NOT a digit with an empty string
         this.value = this.value.replace(/[^0-9]/g, '');
     });
 }
